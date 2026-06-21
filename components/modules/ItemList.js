@@ -18,12 +18,16 @@ function ItemList({ form, setForm }) {
     setForm({ ...form, products: newProducts });
   };
 
-  const deleteHandler = () => {};
+  const deleteHandler = (index) => {
+    const newProducts = [...products];
+    newProducts.splice(index, 1);
+    setForm({ ...form, products: newProducts });
+  };
 
   return (
     <div className="item-list">
       <p>Purchased List</p>
-      {products.map((product , index) => (
+      {products.map((product, index) => (
         <div key={index} className="form-input__list">
           <FormInput
             name="name"
@@ -48,7 +52,7 @@ function ItemList({ form, setForm }) {
               onChange={(e) => changeHandler(e, index)}
             />
           </div>
-          <button onClick={deleteHandler}>Remove</button>
+          <button onClick={() => deleteHandler(index)}>Remove</button>
         </div>
       ))}
 
