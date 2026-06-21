@@ -28,7 +28,7 @@ function ItemList({ form, setForm }) {
     <div className="item-list">
       <p>Purchased List</p>
       {products.map((product, index) => (
-        <productItem
+        <ProductItem
           key={index}
           product={product}
           changeHandler={(e) => changeHandler(e, index)}
@@ -43,7 +43,7 @@ function ItemList({ form, setForm }) {
 
 export default ItemList;
 
-function productItem({ product, changeHandler, deleteHandler }) {
+function ProductItem({ product, changeHandler, deleteHandler }) {
   return (
     <div className="form-input__list">
       <FormInput
